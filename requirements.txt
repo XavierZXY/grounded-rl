@@ -1,4 +1,5 @@
-transformers==4.51.0
+torch==2.7.1
+transformers
 datasets
 accelerate
 peft
@@ -26,4 +27,5 @@ loguru
 openai
 wandb
 qwen-vl-utils
-vllm==0.8.3
+vllm
+flash-attn

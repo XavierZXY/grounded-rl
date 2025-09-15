@@ -24,7 +24,7 @@ from einops import rearrange
 from ray.experimental.tqdm_ray import tqdm
 from torch import nn
 from torch.distributed.fsdp import FullyShardedDataParallel as FSDP
-from transformers.modeling_flash_attention_utils import index_first_axis, pad_input, unpad_input
+from transformers.modeling_flash_attention_utils import _index_first_axis, _pad_input, _unpad_input
 
 from ...protocol import DataProto
 from ...trainer import core_algos
@@ -87,12 +87,12 @@ class DataParallelPPOActor(BasePPOActor):
             # unpad the position_ids to align the rotary
             if position_ids.dim() == 3:
                 position_ids_rmpad = (
-                    index_first_axis(rearrange(position_ids, "c b s ... -> (b s) c ..."), indices)
+                    _index_first_axis(rearrange(position_ids, "c b s ... -> (b s) c ..."), indices)
                     .transpose(0, 1)
                     .unsqueeze(1)
                 )  # (3, bsz, seqlen) -> (3, 1, bsz * seqlen)
             else:
-                position_ids_rmpad = index_first_axis(
+                position_ids_rmpad = _index_first_axis(
                     rearrange(position_ids.unsqueeze(-1), "b s ... -> (b s) ..."), indices
                 ).transpose(0, 1)
 

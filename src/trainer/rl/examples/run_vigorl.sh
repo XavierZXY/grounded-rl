@@ -4,15 +4,15 @@ RUN_VAL_ONLY=false
 
 SAVE_MEM=false
 SAVE_MEM=true
-
+# DATA_ROOT=/home/zxy/codes/working/RL/grounded-rl/data
 domain="spatial" # web_grounding, vstar, spatial, web_action
 
 condition="vigorl" # vanilla_thinking, vigorl, vigorl_multiturn
-
+DATA_ROOT=/home/zxy/codes/working/RL/grounded-rl/data
 SAVE_PATH_BASE="$DATA_ROOT/checkpoints/rl"
 IMAGE_ROOT="$DATA_ROOT"
 
-NUM_GPUS=8 # number of gpus on node
+NUM_GPUS=1 # number of gpus on node
 
 trap 'ray stop --force; exit' SIGINT SIGTERM
 

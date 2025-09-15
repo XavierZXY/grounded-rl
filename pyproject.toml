@@ -1,0 +1,45 @@
+[project]
+name = "grounded-rl"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "accelerate>=1.10.1",
+    "av>=15.1.0",
+    "codetiming>=1.4.0",
+    "datasets>=4.0.0",
+    "einops>=0.8.1",
+    "fastapi>=0.116.1",
+    "fire>=0.7.1",
+    "flash-attn>=2.8.3",
+    "gradio>=5.45.0",
+    "loguru>=0.7.3",
+    "mathruler>=0.1.0",
+    "matplotlib>=3.10.6",
+    "numpy>=2.2.6",
+    "omegaconf>=2.3.0",
+    "openai>=1.107.2",
+    "packaging>=25.0",
+    "pandas>=2.3.2",
+    "peft>=0.17.1",
+    "protobuf>=6.32.1",
+    "pydantic>=2.11.9",
+    "pylatexenc>=2.10",
+    "pyyaml>=6.0.2",
+    "qwen-vl-utils>=0.0.11",
+    "scipy>=1.16.2",
+    "sentencepiece>=0.2.1",
+    "sse-starlette>=3.0.2",
+    "tensordict>=0.10.0",
+    "tiktoken>=0.11.0",
+    "tokenizers>=0.22.0",
+    "torch==2.7.1",
+    "torchdata>=0.11.0",
+    "transformers>=4.56.1",
+    "trl>=0.23.0",
+    "tyro>=0.9.31",
+    "uvicorn>=0.35.0",
+    "vllm>=0.10.1.1",
+    "wandb>=0.21.4",
+]
